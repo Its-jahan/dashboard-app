@@ -1,12 +1,6 @@
 import React, { useState } from 'react';
-import { createClient } from '@supabase/supabase-js';
 import hatLogo from './assets/hat.png';
-
-// Initialize a Supabase client using environment variables.
-// The VITE_* prefix exposes these values at build time when using Vite.
-const supabaseUrl = import.meta.env.VITE_SUPABASE_URL;
-const supabaseAnonKey = import.meta.env.VITE_SUPABASE_ANON_KEY;
-const supabase = createClient(supabaseUrl, supabaseAnonKey);
+import { supabase } from './lib/supabaseClient.js';
 
 /**
  * Login component replicates the design found in the provided Figma mockup.
@@ -14,8 +8,8 @@ const supabase = createClient(supabaseUrl, supabaseAnonKey);
  * defined in `index.css` to achieve a near pixel‑perfect layout.
  */
 function Login() {
-  const [email, setEmail] = useState('');
-  const [password, setPassword] = useState('');
+  const [email, setEmail] = useState('Apply.jahan@gmail.com');
+  const [password, setPassword] = useState('123456789');
   const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
@@ -36,9 +30,6 @@ function Login() {
       });
       if (error) {
         setError(error.message);
-      } else {
-        // TODO: Navigate to dashboard or another page on success.
-        console.log('Successfully signed in');
       }
     } catch (err) {
       setError(err.message);
@@ -51,7 +42,9 @@ function Login() {
     <div className="login-page">
       <div className="login-container">
         {/* Logo at the top of the form */}
-        <img src={hatLogo} alt="Brand logo" className="logo" />
+        <div className="logo-wrapper">
+          <img src={hatLogo} alt="Brand logo" className="logo" />
+        </div>
         <h1 className="title">Sign in</h1>
         <p className="subtitle">Please enter your account information</p>
         {/* Render an error message if authentication fails */}
@@ -87,52 +80,30 @@ function Login() {
               {showPassword ? (
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
-                  fill="none"
                   viewBox="0 0 24 24"
-                  strokeWidth="1.5"
+                  fill="none"
                   stroke="currentColor"
+                  strokeWidth="1.5"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
                 >
-                  {/* Eye off icon */}
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    d="M3.98 8.72a.75.75 0 0 1 1.06-.02l13.24 13.24a.75.75 0 1 1-1.06 1.06L3.98 9.78a.75.75 0 0 1 .02-1.06z"
-                  />
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    d="M17.94 12.94A3 3 0 1 1 12 15c0-.69.202-1.329.55-1.87"
-                  />
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    d="M9.34 9.34A3 3 0 0 1 12 9c.69 0 1.329.202 1.87.55"
-                  />
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    d="M2.25 12s3.566-7.5 9.75-7.5c2.507 0 4.61.93 6.307 2.361M21.75 12s-3.566 7.5-9.75 7.5c-2.507 0-4.61-.93-6.307-2.361"
-                  />
+                  <path d="M3.98 8.72a.75.75 0 0 1 1.06-.02l15 15a.75.75 0 1 1-1.06 1.06l-2.58-2.58c-1.51.46-3.18.72-5.4.72-6.18 0-9.75-7.5-9.75-7.5a19.5 19.5 0 0 1 3.57-4.8l-1.78-1.78z" />
+                  <path d="M9.343 9.343A3 3 0 0 1 12 9c1.657 0 3 1.343 3 3 0 .657-.212 1.266-.572 1.76" />
+                  <path d="M13.95 16.182A3 3 0 0 1 9.82 12.05" />
+                  <path d="M12 4.5c2.978 0 5.4 1.22 7.23 2.79 1.806 1.55 3.024 3.41 3.52 4.71 0 0-1.052 2.302-3.001 4.15" />
                 </svg>
               ) : (
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
-                  fill="none"
                   viewBox="0 0 24 24"
-                  strokeWidth="1.5"
+                  fill="none"
                   stroke="currentColor"
+                  strokeWidth="1.5"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
                 >
-                  {/* Eye icon */}
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    d="M2.25 12s3.566-7.5 9.75-7.5 9.75 7.5 9.75 7.5-3.566 7.5-9.75 7.5-9.75-7.5-9.75-7.5z"
-                  />
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    d="M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0z"
-                  />
+                  <path d="M2.25 12s3.566-7.5 9.75-7.5 9.75 7.5 9.75 7.5-3.566 7.5-9.75 7.5-9.75-7.5-9.75-7.5z" />
+                  <circle cx="12" cy="12" r="3" />
                 </svg>
               )}
             </button>
