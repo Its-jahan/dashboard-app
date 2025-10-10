@@ -1,12 +1,6 @@
 import React, { useState } from 'react';
-import { createClient } from '@supabase/supabase-js';
 import hatLogo from './assets/hat.png';
-
-// Initialize a Supabase client using environment variables.
-// The VITE_* prefix exposes these values at build time when using Vite.
-const supabaseUrl = import.meta.env.VITE_SUPABASE_URL;
-const supabaseAnonKey = import.meta.env.VITE_SUPABASE_ANON_KEY;
-const supabase = createClient(supabaseUrl, supabaseAnonKey);
+import { supabase } from './lib/supabaseClient.js';
 
 /**
  * Login component replicates the design found in the provided Figma mockup.
@@ -36,9 +30,6 @@ function Login() {
       });
       if (error) {
         setError(error.message);
-      } else {
-        // TODO: Navigate to dashboard or another page on success.
-        console.log('Successfully signed in');
       }
     } catch (err) {
       setError(err.message);
