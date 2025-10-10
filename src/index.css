@@ -1,0 +1,190 @@
+/*
+ * Global styles for the dashboard login page.
+ *
+ * The design borrows colours and spacing from the Figma mockup
+ * supplied by the user.  Variables defined at the root make it
+ * straightforward to adjust the theme in one place if needed.  The
+ * Inter font is imported from Google Fonts to match the supplied design.
+ */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+:root {
+  --accent-color: #e61c4c;
+  --label-color: #b89a9f;
+  --input-bg: #fcfcfc;
+  --input-border: #ece5e5;
+  --error-color: #e61c4c;
+  --text-color: #000000;
+}
+
+html, body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  font-family: 'Inter', sans-serif;
+  background-color: #ffffff;
+}
+
+/* Wrapper that centers the login card vertically and horizontally */
+.login-page {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background-color: #ffffff;
+}
+
+/* The login card container */
+.login-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 400px;
+  padding: 40px 32px 48px;
+  border-radius: 24px;
+  background-color: #ffffff;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.05);
+}
+
+/* Brand logo at the top of the card */
+.logo {
+  width: 96px;
+  height: 96px;
+  margin-bottom: 24px;
+  border-radius: 24px;
+}
+
+/* Main title */
+.title {
+  font-size: 32px;
+  font-weight: 600;
+  margin: 0;
+  margin-bottom: 8px;
+  color: var(--text-color);
+}
+
+/* Subtitle / instruction text */
+.subtitle {
+  font-size: 14px;
+  color: var(--label-color);
+  margin: 0;
+  margin-bottom: 32px;
+  text-align: center;
+}
+
+/* Labels for inputs */
+.label {
+  width: 100%;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--label-color);
+  margin-top: 16px;
+  margin-bottom: 8px;
+}
+
+/* Shared input styles */
+.input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 14px 16px;
+  font-size: 16px;
+  border-radius: 12px;
+  border: 1px solid var(--input-border);
+  background-color: var(--input-bg);
+  color: var(--text-color);
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.input::placeholder {
+  color: var(--label-color);
+}
+
+.input:focus {
+  border-color: var(--accent-color);
+  box-shadow: 0 0 0 2px rgba(230, 28, 76, 0.15);
+}
+
+/* Wrapper around the password input to position the toggle button */
+.password-input-wrapper {
+  position: relative;
+  width: 100%;
+}
+
+.password-toggle {
+  position: absolute;
+  top: 50%;
+  right: 12px;
+  transform: translateY(-50%);
+  border: none;
+  background: none;
+  padding: 0;
+  cursor: pointer;
+  color: var(--label-color);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.password-toggle:hover {
+  color: var(--accent-color);
+}
+
+.password-toggle svg {
+  width: 20px;
+  height: 20px;
+}
+
+/* Sign in button */
+.submit-btn {
+  width: 100%;
+  padding: 16px;
+  margin-top: 32px;
+  border: none;
+  border-radius: 12px;
+  background-color: var(--accent-color);
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.submit-btn:hover:not(:disabled) {
+  background-color: #d21541;
+}
+
+.submit-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Error message styling */
+.error-message {
+  width: 100%;
+  color: var(--error-color);
+  background-color: rgba(230, 28, 76, 0.1);
+  padding: 8px 12px;
+  border-radius: 8px;
+  margin-bottom: 16px;
+  font-size: 14px;
+}
+
+/* Footer text below the form */
+.footer-text {
+  margin-top: 24px;
+  font-size: 14px;
+  color: var(--label-color);
+  display: flex;
+  gap: 4px;
+}
+
+.footer-text a {
+  color: var(--accent-color);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.footer-text a:hover {
+  text-decoration: underline;
+}
